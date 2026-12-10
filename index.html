@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24170f">
+  <meta name="description" content="Descubra personalidades negras que marcaram a história da humanidade.">
+  <title>Quem Fez História</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home">
+      <span class="brand-mark">QH</span>
+      <span>QUEM FEZ <strong>HISTÓRIA</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+
+    <nav id="main-nav">
+      <button data-page="home" class="nav-link active">Início</button>
+      <button data-page="game" class="nav-link">Jogar</button>
+      <button data-page="collection" class="nav-link">Personalidades</button>
+      <button data-page="rules" class="nav-link">Como jogar</button>
+      <button data-page="about" class="nav-link">Sobre</button>
+      <button data-page="image-credits" class="nav-link">Créditos das imagens</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">CONHECIMENTO • CULTURA • HISTÓRIA</span>
+          <h1>Grandes histórias.<br><span>Grandes personalidades.</span></h1>
+          <p>
+            A história da humanidade foi construída por pessoas extraordinárias.
+            Quantas delas você consegue reconhecer?
+          </p>
+          <button class="primary-button" data-page="game">Começar a jogar <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="art-circle circle-one"></div>
+          <div class="art-circle circle-two"></div>
+          <div class="art-symbol">✳</div>
+          <div class="art-caption">CONHECER<br>É VALORIZAR</div>
+        </div>
+      </div>
+
+      <div class="home-cards">
+        <article class="info-card">
+          <span class="card-icon">◈</span>
+          <h3>Descubra</h3>
+          <p>Use as características e as pistas para descobrir quem é a personalidade secreta.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-icon">✦</span>
+          <h3>Aprenda</h3>
+          <p>Conheça pessoas que contribuíram para a ciência, cultura, política, esporte e muito mais.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-icon">▤</span>
+          <h3>Explore</h3>
+          <p>Consulte sua coleção e descubra um pouco mais sobre cada personalidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="game" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">SEU DESAFIO COMEÇA AQUI</span>
+        <h2>Quem é a personalidade?</h2>
+        <p>Digite um nome e compare as características com a resposta secreta.</p>
+      </div>
+
+      <div class="game-toolbar">
+        <div class="mode-switch">
+          <button class="mode-button selected" data-mode="classic">Clássico</button>
+          <button class="mode-button" data-mode="infinite">Infinito</button>
+        </div>
+        <div class="game-stats">
+          <span id="attempt-counter">Tentativas: 0/6</span>
+          <span id="score-counter">Pontuação: 100</span>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <form id="guess-form" class="guess-form">
+          <label for="guess-input">Qual é o seu palpite?</label>
+          <div class="guess-input-row">
+            <input
+              id="guess-input"
+              type="text"
+              list="personality-options"
+              placeholder="Digite o nome de uma personalidade..."
+              autocomplete="off"
+              required
+            >
+            <datalist id="personality-options"></datalist>
+            <button class="primary-button" type="submit">Enviar</button>
+          </div>
+        </form>
+
+        <div id="game-message" class="game-message sr-only" aria-live="polite">
+          Escolha uma personalidade para começar!
+        </div>
+        <div class="mascot-stage" aria-live="polite">
+          <div class="mascot" aria-hidden="true">
+            <span class="mascot-sun"></span>
+            <span class="mascot-eye eye-left"></span>
+            <span class="mascot-eye eye-right"></span>
+            <span class="mascot-cheek cheek-left"></span>
+            <span class="mascot-cheek cheek-right"></span>
+            <span class="mascot-mouth"></span>
+            <span class="mascot-leaf"></span>
+          </div>
+          <div class="mascot-dialog">
+            <span class="mascot-name">Dandara, sua guia</span>
+            <p id="mascot-message">Escolha uma personalidade e vamos descobrir sua história!</p>
+          </div>
+          <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true" title="Desativar sons">♫ Som ligado</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-box green"></i> Correto</span>
+          <span><i class="legend-box yellow"></i> Parcialmente relacionado</span>
+          <span><i class="legend-box red"></i> Diferente</span>
+          <span><i class="legend-arrow">↑ ↓</i> Indica se o ano é maior ou menor</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="guess-table">
+            <thead>
+              <tr>
+                <th>Personalidade</th>
+                <th>País</th>
+                <th>Área</th>
+                <th>Nascimento</th>
+                <th>Século</th>
+                <th>Contribuição</th>
+              </tr>
+            </thead>
+            <tbody id="guess-results">
+              <tr class="empty-row">
+                <td colspan="6">Suas tentativas aparecerão aqui.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="game-bottom">
+          <button class="secondary-button" id="new-game-button">Nova rodada</button>
+          <button class="text-button" data-page="rules">Ver regras</button>
+        </div>
+      </div>
+
+      <div id="answer-panel" class="answer-panel hidden"></div>
+    </section>
+
+    <section id="collection" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">CONHEÇA QUEM FEZ HISTÓRIA</span>
+        <h2>Galeria de personalidades</h2>
+        <p>Explore as trajetórias e contribuições de cada personalidade.</p>
+      </div>
+
+      <div class="collection-toolbar">
+        <input type="search" id="collection-search" placeholder="Pesquisar personalidade...">
+        <select id="area-filter" aria-label="Filtrar por área">
+          <option value="">Todas as áreas</option>
+        </select>
+        <span id="collection-count" class="muted"></span>
+      </div>
+
+      <div id="personality-grid" class="personality-grid"></div>
+    </section>
+
+    <section id="rules" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">ENTENDA O DESAFIO</span>
+        <h2>Como jogar</h2>
+        <p>Use seus conhecimentos e as comparações para encontrar a resposta.</p>
+      </div>
+
+      <div class="rules-layout">
+        <article class="rule-card">
+          <h3>01. Faça um palpite</h3>
+          <p>Digite o nome de uma das personalidades disponíveis e envie sua tentativa.</p>
+        </article>
+        <article class="rule-card">
+          <h3>02. Analise as cores</h3>
+          <p><strong>Verde:</strong> característica correspondente. <strong>Amarelo:</strong> característica relacionada. <strong>Vermelho:</strong> característica diferente.</p>
+        </article>
+        <article class="rule-card">
+          <h3>03. Observe a seta</h3>
+          <p>No ano de nascimento, uma seta indica se a personalidade secreta nasceu antes ou depois da pessoa que você escolheu.</p>
+        </article>
+        <article class="rule-card">
+          <h3>04. Descubra a resposta</h3>
+          <p>Compare as tentativas anteriores e use as informações para chegar à personalidade secreta.</p>
+        </article>
+      </div>
+
+      <div class="rules-modes">
+        <article class="mode-card">
+          <span class="mode-label">MODO 1</span>
+          <h3>Clássico</h3>
+          <p>Você tem até <strong>6 tentativas</strong>. Se acertar, vence a rodada. Se errar todas, a resposta será revelada.</p>
+        </article>
+        <article class="mode-card">
+          <span class="mode-label">MODO 2</span>
+          <h3>Infinito</h3>
+          <p>Você pode continuar tentando até acertar. A pontuação começa em 100 pontos e diminui a cada tentativa, até o mínimo de 10 pontos.</p>
+        </article>
+      </div>
+
+      <p class="rules-note">
+        As comparações ficam visíveis durante toda a rodada. Não é necessário gastar pontos
+        para consultar as informações.
+      </p>
+    </section>
+
+    <section id="about" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">SOBRE O PROJETO</span>
+        <h2>Conhecimento também é reconhecimento.</h2>
+        <p>
+          O Quem Fez História é um projeto educativo desenvolvido para valorizar
+          personalidades negras e apresentar suas contribuições para a humanidade.
+        </p>
+      </div>
+
+      <div class="about-panel">
+        <h3>Objetivo</h3>
+        <p>
+          Tornar o aprendizado sobre personalidades negras mais interativo,
+          incentivando a pesquisa, a curiosidade e o reconhecimento de suas
+          contribuições em diferentes áreas.
+        </p>
+        <h3>Créditos</h3>
+        <p><strong>Integrantes:</strong>Jair e Victor</p>
+        <p><strong>Turma:</strong>102</p>
+        <p><strong>Ano:</strong> 2026</p>
+        <p><strong>Desenvolvimento:</strong> HTML, CSS e JavaScript.</p>
+        <h3>Inspiração</h3>
+        <p>
+          O formato de adivinhação foi inspirado em jogos de comparação de palavras
+          e personagens, como Wordle e jogos de adivinhação de comunidades de fãs.
+          Este projeto possui identidade e conteúdo próprios.
+        </p>
+        <h3>Fontes de pesquisa</h3>
+        <p>
+          As referências de cada ficha indicam instituições e materiais para consulta.
+          As imagens devem ser usadas somente após conferir a licença e registrar o crédito
+          do autor, conforme as orientações do Wikimedia Commons.
+        </p>
+        <p>
+           Os créditos individuais das fotografias estão disponíveis na página
+  <button class="text-button" data-page="image-credits">
+    Créditos das imagens
+  </button>.
+</p>
+      </div>
+    </section>
+    <section id="image-credits" class="page">
+  <div class="section-heading">
+    <span class="eyebrow">TRANSPARÊNCIA E RECONHECIMENTO</span>
+    <h2>Créditos das imagens</h2>
+    <p>
+      As fotografias utilizadas no Quem Fez História pertencem a seus
+      respectivos autores. Consulte abaixo os créditos e as licenças
+      de utilização.
+    </p>
+  </div>
+
+  <div class="credits-notice">
+    As imagens foram identificadas a partir de seus registros de origem.
+    Respeite as condições de cada licença ao reutilizá-las.
+  </div>
+
+  <div id="image-credits-grid" class="image-credits-grid"></div>
+</section>
+  </main>
+
+  <footer>
+    <span>QUEM FEZ HISTÓRIA</span>
+    <span>Conhecer é valorizar.</span>
+  </footer>
+
+  <div id="personality-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <span class="eyebrow">PERSONALIDADE</span>
+      <img id="modal-image" class="modal-portrait" src="" alt="">
+      <h2 id="modal-name"></h2>
+      <p id="modal-meta" class="modal-meta"></p>
+      <div class="modal-section">
+        <h3>Contribuição</h3>
+        <p id="modal-contribution"></p>
+      </div>
+      <div class="modal-section">
+        <h3>Conheça mais</h3>
+        <ul id="modal-facts"></ul>
+      </div>
+      <div class="modal-section">
+        <h3>Fontes para pesquisa</h3>
+        <p id="modal-sources"></p>
+      </div>
+      <span id="modal-discovered" class="discovered-label"></span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
